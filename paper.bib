@@ -1,0 +1,40 @@
+---
+title: 'SuperCapsim-X: A Deep Learning Framework for Predicting the Dynamic Electrochemical Performance of Supercapacitors'
+tags:
+  - Python
+  - Supercapacitors
+  - LSTM
+  - Energy Storage
+  - Machine Learning
+  - Electrochemistry
+authors:
+  - name: Zakari Abdullahi
+    orcid: 0000-0000-0000-0000
+    affiliation: 1
+affiliations:
+  - name: Independent Researcher, [Insert City/Country]
+    index: 1
+date: 7 January 2026
+bibliography: paper.bib
+---
+
+# Summary
+`SuperCapsim-X` is an open-source Python application designed to accelerate the characterization and design of carbon-based electrochemical double-layer capacitors (EDLCs). By leveraging Long Short-Term Memory (LSTM) recurrent neural networks, the software predicts high-fidelity Galvanostatic Charge-Discharge (GCD) and Cyclic Voltammetry (CV) profiles based on key material descriptors: specific surface area (SSA), pore size, and electrolyte conductivity. The platform provides a "Virtual Potentiostat" interface, allowing researchers to visualize temporal electrochemical behavior and calculate energy density metrics without the immediate need for physical laboratory testing.
+
+# Statement of Need
+The development of advanced energy storage materials is often bottle-necked by the time-intensive nature of physical synthesis and electrochemical testing. Traditional physics-based numerical solvers, such as those based on the Transmission Line Model, offer high accuracy but are computationally expensive for high-throughput screening of massive material design spaces. 
+
+`SuperCapsim-X` bridges this gap by utilizing deep learning to provide near-instantaneous ( <100ms) performance predictions. Unlike standard regression models that output static capacitance values, the LSTM architecture in `SuperCapsim-X` captures the time-dependent "memory effects" of ion diffusion in porous networks. This allows for the simulation of dynamic behaviors, such as the increase in equivalent series resistance (ESR) at high scan rates or the IR drop during discharge. The software is specifically designed for material scientists who require a rapid-feedback loop during the early stages of electrode design.
+
+# Design and Implementation
+The software is built with a focus on reproducibility and user experience:
+
+* **Inference Engine**: Built using `TensorFlow` and `Scikit-learn`, utilizing an LSTM architecture trained on curated electrochemical datasets.
+* **Interactive Dashboard**: Developed with `Streamlit`, featuring real-time sliders for material parameters and dual-tab visualization for GCD and CV analysis.
+* **Research Tools**: Includes a "Reference Mode" for benchmarking different material profiles and an export module that generates publication-quality plots and raw CSV data.
+* **Quality Assurance**: The repository includes a suite of automated unit tests using `PyTest` to verify the physical consistency of energy density calculations and the integrity of the neural network input shapes.
+
+# Acknowledgements
+The author acknowledges the open-source community for the development of the scientific Python ecosystem, particularly the teams behind TensorFlow, Streamlit, and Scikit-learn.
+
+# References
